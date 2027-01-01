@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore the four-campaign calendar in Albert Tan Sin Hon’s From Discovery to Sustained Listening. Compare reporting dates and test hypothetical changes offline.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Campaign calendar | From Discovery to Sustained Listening</title>
+<style>
+:root{--ink:#092d38;--teal:#007d77;--red:#b34728;--paper:#f8f6f0;--gold:#e6b653;--muted:#3e5a60;--edge:#c8d6d3;--pale:#e6f2ee;--plain:#fffefa;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 var(--sans);font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration-thickness:.09em;text-underline-offset:.19em}
+a:hover{text-decoration-thickness:.15em}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.skip{position:absolute;left:12px;top:-120px;padding:.7rem 1rem;background:white;z-index:5}
+.skip:focus{top:10px}
+.wrap{width:min(1160px,92%);margin:auto}
+header{background:var(--ink);color:#fffefa;border-top:7px solid var(--gold);padding:1.5rem 0 2.25rem}
+.mast{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between;color:#f6cd76;padding-bottom:1.1rem;border-bottom:1px solid #4e666b}
+.kicker,.mast,.tag{font-weight:720;font-size:.76rem;letter-spacing:.115em;text-transform:uppercase}
+.kicker{color:#9d3c22}
+header h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.15rem,5.2vw,4.4rem);letter-spacing:-.035em;margin:1.4rem 0 .7rem}
+h1 em{color:#f5cf85}
+header p{max-width:79ch;color:#e3eeee;font-size:1.07rem}
+h2{font-size:clamp(1.75rem,3.7vw,2.55rem);letter-spacing:-.022em;margin:.4rem 0 .7rem}
+h3{font-size:1.5rem;margin:0 0 .6rem}
+p+p{margin-top:.6rem}p{max-width:82ch}strong{font-weight:720}
+main{padding:1.6rem 0}
+section{margin-top:2.4rem}
+button,select,input{font:inherit;accent-color:var(--teal)}
+button,select{border-radius:7px;border:1px solid #92a9a6;background:var(--plain);padding:.6rem .82rem;color:var(--ink);font-weight:650;cursor:pointer;min-height:44px}
+button:hover,select:hover,.choices label:hover{background:#e3f1ee}
+button:disabled{color:#587077;background:#f0f1ef;cursor:default;border-color:#d2dcd9}
+fieldset{border:none;margin:0;padding:0;min-width:0}
+legend,.control{display:block;font-size:.93rem;font-weight:720;padding:0;margin-bottom:.45rem}
+.controls{display:grid;grid-template-columns:auto minmax(165px,1fr) minmax(200px,1.5fr) auto;gap:1.2rem;align-items:end}
+.choices{display:flex;gap:6px}
+.choices label{padding:.58rem .9rem;border-radius:7px;cursor:pointer;font-weight:700;border:1px solid #92a9a6;background:var(--plain);position:relative;white-space:nowrap;min-height:44px}
+.choices label:has(:checked){background:var(--ink);color:white;border-color:var(--ink)}
+.choices label:focus-within{outline:3px solid var(--red);outline-offset:3px}
+.choices input{margin-right:.35rem}@supports selector(label:has(input)){.choices input{position:absolute;opacity:0}}
+select{width:100%}
+output{float:right;color:var(--red)}
+.slide{display:flex;align-items:center;gap:.3rem;min-height:45px;font-size:.85rem}
+.slide input{flex:1 1 auto;min-width:0;width:100%;cursor:pointer;height:33px}
+.mode{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1rem;padding:1rem 0 0}
+.mode p{flex:1 1 330px;color:var(--muted);font-size:.94rem}
+.tag{font-size:.7rem;letter-spacing:.075em;padding:.4rem .8rem;border-radius:99px;background:#d7ede6;color:#004f4d}
+.simulated .tag{color:#772d17;background:#fce4d9}
+.simulated .mode p{font-weight:650;color:#832e18}
+.statline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:1.4rem 0 0;padding:1.4rem .35rem;background:var(--plain);border:1px solid var(--edge);border-radius:12px}
+.statline>div{padding:0 1.3rem;border-right:1px solid var(--edge);display:flex;flex-direction:column;gap:.3rem}
+.statline>div:last-child{border:0}
+dt{font-weight:700;font-size:.94rem}
+dd{font-size:clamp(2.35rem,4.1vw,3.5rem);line-height:1.1;font-family:var(--serif)}
+.statline>div:nth-child(3) dd,.statline>div:nth-child(4) dd{color:var(--red)}
+small,.note,figcaption{font-size:.9rem;color:var(--muted);line-height:1.5}
+.statline small{font-size:.82rem}
+.block{padding:clamp(1rem,2.4vw,1.8rem);border:1px solid var(--edge);border-radius:12px;background:var(--plain)}
+.chart{margin-top:1.2rem}
+.legend{display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;font-size:.87rem;font-weight:650}
+.legend span{display:flex;align-items:center;gap:.45rem}
+.swatch{width:19px;height:12px;border-radius:2px;display:inline-block;vertical-align:middle}
+.before{background:#007d77}.after{background:#092d38}.gap{background-color:#fff;border:2px solid var(--ink);transform:rotate(45deg);width:11px;height:11px}.switch{background:#b34728;width:5px;height:16px}.shared{background:repeating-linear-gradient(125deg,var(--gold) 0 4px,#765519 4px 5px)}
+.scroll{max-width:100%;overflow-x:auto}
+svg{display:block;font-family:var(--sans);font-size:15px;min-width:825px;width:100%;height:auto;margin:.6rem 0}
+figcaption{border-top:1px solid var(--edge);padding-top:.9rem}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.aside{padding:1.15rem 1.35rem;border-left:5px solid var(--teal);background:var(--pale);border-radius:0 10px 10px 0}
+.aside:nth-child(2){background:#faedd2;border-left-color:var(--gold)}
+.aside p{font-size:.96rem}
+.dayparts{display:grid;grid-template-columns:1.08fr 1fr;gap:1rem;margin-top:1.2rem}
+.monthbar{display:flex;gap:.5rem;margin-bottom:1rem;align-items:center}
+.monthbar button{padding:.55rem .55rem}
+.monthbar select{flex:1;min-width:0}
+.monthbar label{display:block;flex:1;min-width:0}
+.week,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.week{font-weight:720;font-size:.85rem;color:var(--muted);margin-bottom:.5rem}
+.grid button{position:relative;padding:0;border:1px solid #c7d4d1;font-size:1rem;min-height:46px;border-radius:6px}
+.grid button:disabled{background:#f8f8f6;color:#6a797c;border-color:#eee}
+.grid .one{background:var(--pale);border-color:#80b5ae}
+.grid .many{background:#f7dc9e;border-color:#af8540}
+.grid button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-3px}
+.grid button:focus-visible{outline:3px solid var(--red);outline-offset:1px;z-index:3}
+.grid .event{position:absolute;bottom:0;left:0;width:100%;font-size:.68rem;font-weight:800;letter-spacing:.12em;line-height:1.25}
+.grid .feature{color:#8a2c16}
+.grid .number{letter-spacing:0;font-size:.7rem;position:absolute;top:0;right:3px}
+.grid button:enabled:hover{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.monthkey{font-size:.84rem;color:var(--muted);margin:.9rem 0 0}
+#detail{border-top:5px solid var(--ink);border-radius:8px 8px 12px 12px}
+#whichday{font-size:1.85rem;margin:.5rem 0}
+#detail ul{padding-left:1.25rem;margin:.8rem 0 1rem}
+#detail li{margin-bottom:.42rem}
+.jump{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+.jump button{min-height:40px;font-size:.87rem;padding:.5rem .7rem}
+#eventnote{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--edge)}
+table{width:100%;border-collapse:collapse;font-size:.95rem;text-align:left;margin:1rem 0 .7rem}
+caption{text-align:left;max-width:80ch;padding-bottom:.6rem;color:var(--muted)}
+td,th{border-bottom:1px solid var(--edge);vertical-align:top;padding:.7rem .8rem}
+thead{background:var(--ink);color:white}
+tbody tr:nth-child(odd){background:#fffefa}
+tbody th{min-width:132px}
+td small{display:block;font-weight:500;font-size:.83rem;margin-top:.18rem}
+tbody .scenario{box-shadow:inset 4px 0 var(--red);background:#fff3e7}
+.readout{background:var(--ink);color:var(--plain);padding:1.4rem 1.6rem;border-radius:12px;margin-top:1rem}
+.readout p{max-width:88ch}
+.readout button{margin-top:1rem}
+.readout button:focus-visible{outline-color:var(--gold)}
+.readout .kicker{color:#f0c676}
+details{margin:1.3rem 0 0;border-top:1px solid #aec3be;border-bottom:1px solid #aec3be;padding:1.2rem 0}
+summary{cursor:pointer;font-weight:720}
+details p{margin-top:.9rem}
+footer{padding:1.2rem 0 2rem;font-size:.9rem;color:var(--muted)}
+footer p{overflow-wrap:anywhere}
+.visually{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:990px){.controls{grid-template-columns:1fr 1fr}.statline{grid-template-columns:1fr 1fr;row-gap:1.4rem}.statline>div:nth-child(2){border-right:0}.dayparts{grid-template-columns:1fr}.grid button{min-height:53px}}
+@media(max-width:650px){header{padding:1rem 0 1.4rem}.controls,.explain{grid-template-columns:1fr}.controls{gap:.95rem}.choices label{flex:1;text-align:center;padding:.6rem .35rem}.statline>div{padding:0 .75rem}.block{padding:.9rem}.week,.grid{gap:4px}.grid button{min-height:46px;font-size:.93rem}.monthbar{gap:.24rem}.monthbar button{font-size:.9rem}.monthbar select{padding:.62rem .3rem;font-size:.95rem}.readout{padding:1.15rem}th,td{padding:.65rem}.grid .number{font-size:.64rem;top:-1px;right:2px}.mast{font-size:.67rem}section{margin-top:1.75rem}.grid .event{font-size:.6rem}.wrap{width:93%}}
+@media(forced-colors:active){.choices label:has(:checked),.grid button[aria-pressed=true]{border:3px solid Highlight}.grid button:focus-visible{outline:2px solid Highlight}}
+@media print{body{background:white;font-size:10pt}header,.readout,.mast,header p,h1 em,.readout .kicker{color:var(--ink);background:white}header{padding:.5rem 0;border:0}h1{font-size:26pt}h2{font-size:18pt}.controls,.jump,.readout button,.skip,.monthbar button{display:none}main,section{margin:.8rem 0;padding:0}.wrap{width:100%}.scroll{overflow:visible}svg{min-width:0}.statline{grid-template-columns:repeat(4,1fr)}.dayparts{grid-template-columns:1fr 1fr}.dayparts,.statline,.block,table,.readout,.explain{break-inside:avoid}.grid button{min-height:32px}.block{padding:.6rem}.mode p,.statline small,table,td small,figcaption,.note,.monthkey,.aside p{font-size:8.5pt}.statline>div{padding:0 .55rem}.statline dd{font-size:22pt}dt{font-size:9pt}th,td{padding:.4rem}tbody th{min-width:0}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the calendar</a>
+<header><div class="wrap">
+<div class="mast"><span>Albert Tan Sin Hon &nbsp; / &nbsp; Bert Chan</span><span>Research companion &nbsp; · &nbsp; 1 January 2027</span></div>
+<h1>From Discovery to <em>Sustained Listening</em></h1>
+<p>Can a release serve as a clean comparison for another campaign? Trace how four playlist promotions share reporting dates and how a change on the channel homepage can complicate the comparison.</p>
+</div></header>
+<main class="wrap" id="main">
+<noscript><h2>Four campaigns, three ways to count time</h2><p>With 14 dates on each side of the planned releases, 112 campaign-date entries cover 99 distinct Pacific dates. After Midnight and Hong Kong share 13 of those dates. All four comparisons would include a change in the opening song featured to returning subscribers if the plan holds.</p>
+<p>The 7-day windows share one date and the 28-day windows share 55. These are calendar properties. No campaign listening totals are available. Enable JavaScript locally for the interactive version or use the CSV tables in the linked research repository.</p></noscript>
+<div id="app" hidden>
+<div class="controls" role="group" aria-label="Calendar controls">
+<fieldset><legend>Dates on each side of the post</legend><div class="choices">
+<label><input name="horizon" type="radio" value="7">7 days</label><label><input name="horizon" type="radio" value="14" checked>14 days</label><label><input name="horizon" type="radio" value="28">28 days</label>
+</div></fieldset>
+<div><label for="case" class="control">Test a different date for</label><select id="case"></select></div>
+<div><label for="shift" class="control">Move the pair <output for="shift" id="amount">0 days</output></label>
+<div class="slide"><span id="minimum"></span><input type="range" min="-14" max="14" step="1" value="0" id="shift" aria-describedby="modeText"><span id="maximum"></span></div></div>
+<button type="button" id="reset">Restore bookings</button>
+</div>
+<div class="mode"><span class="tag" id="mode"></span><p id="modeText"></p></div>
+<div id="announce" class="visually" role="status" aria-atomic="true"></div>
+<dl class="statline">
+<div><dt>Campaign-date entries</dt><dd id="entries"></dd><small>Each case counted separately</small></div>
+<div><dt>Distinct Pacific dates</dt><dd id="distinct"></dd><small>Each calendar date counted once</small></div>
+<div><dt>Dates in multiple cases</dt><dd id="shared"></dd><small id="sharecaption"></small></div>
+<div><dt>Opener changes</dt><dd id="flags"></dd><small>Cases with a feature change in either window</small></div>
+</dl>
+<section aria-labelledby="charttitle">
+<div class="kicker">01 &nbsp; / &nbsp; Campaign timing</div>
+<h2 id="charttitle">Which comparisons share a date?</h2>
+<p>A Short introduces the first song. A Community post follows two hours later and points to the playlist. Each case leaves out its own Pacific release date. That date can still count in another case.</p>
+<figure class="chart block">
+<div class="legend"><span><i class="swatch before"></i>Before</span><span><i class="swatch after"></i>After</span><span><i class="swatch gap"></i>Release excluded</span><span><i class="swatch switch"></i>Opener enters or leaves Home feature</span><span><i class="swatch shared"></i>Shared dates</span></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Timeline. Scroll horizontally on small screens. Equivalent dates appear in the reporting table."><svg viewBox="0 0 1080 300" xmlns="http://www.w3.org/2000/svg" id="timeline" role="img" aria-labelledby="svgtitle svgdesc"></svg></div>
+<figcaption id="breakdown"></figcaption>
+</figure>
+<div class="explain"><div class="aside"><h3>Shared windows</h3><p id="pairs"></p></div><div class="aside"><h3>The subscriber feature</h3><p id="ongoing"></p></div></div>
+<div class="readout">
+<div class="kicker">Try the scheduling exercise</div>
+<h3>Would one extra week help?</h3>
+<p>Move the Hong Kong releases seven days later. Compare the January and February campaigns, then check where Malaysia’s baseline begins. A gap between two releases can create an overlap elsewhere.</p>
+<button id="example" type="button">Try Hong Kong seven days later</button>
+</div>
+</section>
+<section aria-labelledby="calendarheading">
+<div class="kicker">02 &nbsp; / &nbsp; Pacific calendar</div>
+<h2 id="calendarheading">Inspect a reporting date</h2>
+<p>Select a date to see which baselines or follow-ups include it. The arrow keys select the next or previous day or week. Enter or Space selects the focused date.</p>
+<div class="dayparts">
+<div class="block">
+<div class="monthbar"><button type="button" id="prev" aria-label="Previous month">‹ Prev</button><label><span class="visually">Choose a month</span><select id="month"></select></label><button type="button" id="next" aria-label="Next month">Next ›</button></div>
+<div class="week" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+<div class="grid" id="grid" role="group" aria-label="Select a Pacific calendar date"></div>
+<p class="monthkey">Small numbers count cases using the date. Gold marks shared dates. <b>P</b> marks a post in the selected calendar, <b>F</b> a feature event. The outlined date is selected.</p>
+</div>
+<aside class="block" id="detail" aria-labelledby="whichday">
+<div class="kicker" id="daymode"></div>
+<div aria-live="polite" aria-atomic="true"><h3 id="whichday"></h3><p id="why"></p><ul id="wholist"></ul><p id="eventnote"></p></div>
+<div class="jump"><button type="button" id="feb">4 February</button><button type="button" id="busy">Most shared date</button><button type="button" id="dst">14 March</button></div>
+</aside></div>
+</section>
+<section aria-labelledby="tableheading">
+<div class="kicker">03 &nbsp; / &nbsp; Reporting dates</div>
+<h2 id="tableheading">Check the dates behind the chart</h2>
+<div class="scroll" role="region" aria-label="Reporting windows table" tabindex="0">
+<table><caption id="caption"></caption><thead><tr><th scope="col">Campaign</th><th scope="col">Post</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Opener change</th><th scope="col">Earliest review</th></tr></thead><tbody id="windows"></tbody></table>
+</div>
+<p class="note">Both endpoints count. Times of release and review in the original schedule use Singapore time. The four-campaign review ends on 18 June 2027. Platform delays can make a calendar-complete window unusable.</p>
+<details><summary>Original, unaltered booking record and calculation rules</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Booking record"><table><caption>2027 bookings in Singapore time. Publication requires separate verification.</caption><thead><tr><th scope="col">Case</th><th scope="col">Short</th><th scope="col">Community post</th><th scope="col">Reporting date, Pacific</th><th scope="col">Songs</th></tr></thead><tbody id="booked"></tbody></table></div>
+<p>For a post on Pacific date D, count D minus n through D minus one, then D plus one through D plus n. The primary horizon is 14 dates. The shorter and longer horizons are nested checks. Adding them would double-count dates. Reviews fall on Fridays at 09:30 in Singapore after the last included Pacific date has closed.</p>
+<p>The feature is the video shown to returning subscribers on the channel homepage. An opener is the first song in the promoted playlist. Only a change involving that song within an included date counts towards the flag. A feature continuing unchanged, or changing on the excluded day, needs separate attention. The initial placement was observed on 31 December 2026 Pacific. Subsequent switches are plans. A different Italian song featured in the April plan falls outside this definition.</p>
+<p>The hypothetical exercise shifts one Short and post together by whole days, preserving their two-hour separation. Other bookings and feature dates stay fixed. Each shift is limited to 14 days either way and to the original calendar span of 26 December 2026 through 12 June 2027. Switching campaigns or horizons restores the booked dates. The exercise makes no changes to YouTube.</p>
+<p>Source files in the companion package are <code>bookings.csv</code>, <code>features.csv</code> and <code>tables/planned_windows.csv</code>. The explorer includes the required data locally. The repository provides the calculation code and reference tables. The city labels name campaigns. They establish nothing about audience location.</p>
+</details>
+</section>
+<section class="block"><div class="kicker">04 &nbsp; / &nbsp; Interpretation</div><h2>What a marketing team can learn</h2>
+<p>Inspect the comparison calendar before judging a release. A featured song may already be receiving additional exposure during the baseline. A quiet calendar can still contain ongoing promotion. Shared reporting dates tell us when two campaigns faced common conditions. They reveal nothing about whether the same people listened.</p>
+<p><strong>No listening outcome is available in this design snapshot.</strong> The primary calculation requires verified in-playlist minutes during both complete periods, stable membership and order, and comparable reports. Divide the difference between the after and before totals by 14. That descriptive change cannot isolate a promotional effect.</p></section>
+</div>
+</main>
+<footer class="wrap"><p><strong>From Discovery to Sustained Listening</strong> · Albert Tan Sin Hon · © 2027. All rights reserved.</p>
+<p><a href="https://doi.org/10.5281/zenodo.25858914" rel="noreferrer">Paper on Zenodo · 10.5281/zenodo.25858914</a> &nbsp; / &nbsp; <a href="https://github.com/Albertito-AI/bert-chan-sustained-listening" rel="noreferrer">Research repository</a></p>
+<p>The explorer runs offline, stores no responses and requests no data. Only the two reference links open external sites.</p>
+</footer>
+<script>
+"use strict";
+const bookings = [
+  {
+    "name": "After Midnight",
+    "short": "2027-01-23T20:00:00+08:00",
+    "post": "2027-01-23T22:00:00+08:00",
+    "tracks": 8
+  },
+  {
+    "name": "Hong Kong",
+    "short": "2027-02-06T18:00:00+08:00",
+    "post": "2027-02-06T20:00:00+08:00",
+    "tracks": 14
+  },
+  {
+    "name": "Malaysia",
+    "short": "2027-03-07T19:00:00+08:00",
+    "post": "2027-03-07T21:00:00+08:00",
+    "tracks": 3
+  },
+  {
+    "name": "Italy",
+    "short": "2027-05-15T23:00:00+08:00",
+    "post": "2027-05-16T01:00:00+08:00",
+    "tracks": 8
+  }
+];
+const features = [
+  {
+    "date": "2026-12-31",
+    "out": "",
+    "enter": "After Midnight",
+    "evidence": "initial placement observed"
+  },
+  {
+    "date": "2027-02-04",
+    "out": "After Midnight",
+    "enter": "Hong Kong",
+    "evidence": "planned"
+  },
+  {
+    "date": "2027-03-04",
+    "out": "Hong Kong",
+    "enter": "Malaysia",
+    "evidence": "planned"
+  },
+  {
+    "date": "2027-04-01",
+    "out": "Malaysia",
+    "enter": "",
+    "evidence": "planned"
+  },
+  {
+    "date": "2027-05-06",
+    "out": "",
+    "enter": "Italy",
+    "evidence": "planned"
+  },
+  {
+    "date": "2027-06-03",
+    "out": "Italy",
+    "enter": "",
+    "evidence": "planned"
+  }
+];
+const DAY = 86400000;
+const day = text => Date.parse(text + 'T00:00:00Z') / DAY;
+const instant = d => new Date(d * DAY);
+const weekday = d => instant(d).getUTCDay();
+const monthID = d => instant(d).toISOString().slice(0,7);
+const fmt = opts => new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',...opts});
+const brief = fmt({day:'numeric',month:'short'});
+const full = fmt({weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const mo = fmt({month:'long',year:'numeric'});
+const pacific = new Intl.DateTimeFormat('en-GB',{timeZone:'America/Los_Angeles',day:'2-digit',month:'2-digit',year:'numeric'});
+const toPacific = text => day(pacific.format(new Date(text)).split('/').reverse().join('-'));
+const shortDate = d => brief.format(instant(d)) + (instant(d).getUTCFullYear()===2026?' 2026':'');
+const monthlist = ['2026-12','2027-01','2027-02','2027-03','2027-04','2027-05','2027-06'];
+const labelList = parts => parts.length<=1 ? parts.join('') : parts.slice(0,-1).join(', ')+' and '+parts.at(-1);
+const lower = day('2026-12-26'), upper = day('2027-06-12'), spring = day('2027-03-14');
+const sing = stamp => shortDate(day(stamp.slice(0,10)))+' '+stamp.slice(11,16);
+const rangeText = (a,b) => shortDate(a)+' to '+shortDate(b);
+const plural = (n,word) => n+' '+word+(n===1?'':'s');
+const rel = n => (n>0?'+':'−')+Math.abs(n);
+const shifted = delta => delta===0?'0 days':plural(Math.abs(delta),'day')+(delta<0?' earlier':' later');
+const dateOf = bookings.map(c => toPacific(c.post));
+const changeLog = features.map(e=>({...e,d:day(e.date)}));
+function limits(n,index){
+  return [Math.max(-14,lower+n-dateOf[index]),Math.min(14,upper-n-dateOf[index])];
+}
+function calendar(n,index,delta) {
+  const [min,max]=limits(n,index);
+  if(![7,14,28].includes(n)||!Number.isInteger(delta)||delta<min||delta>max)throw new RangeError('Outside the design calendar');
+  const used=new Map(), meetings=[];
+  const rows = bookings.map((item,i)=>{
+    const anchor=dateOf[i]+(i===index?delta:0);
+    const b0=anchor-n,b1=anchor-1,a0=anchor+1,a1=anchor+n;
+    // The Pacific date closes at 15:00 or 16:00 the following Singapore day.
+    let review=a1+2;
+    review+=(5-weekday(review)+7)%7;
+    const relevant=changeLog.filter(e=>e.out===item.name||e.enter===item.name);
+    const active=relevant.filter(e=>e.d<b0).at(-1)?.enter===item.name;
+    const switches=relevant.filter(e=>e.d>=b0&&e.d<=a1&&e.d!==anchor);
+    const launchChange=relevant.find(e=>e.d===anchor);
+    for(let f=b0;f<=a1;f++) {
+      if(f===anchor)continue;
+      if(!used.has(f))used.set(f,[]);
+      used.get(f).push({name:item.name,offset:f-anchor,i});
+    }
+    return {...item,i,anchor,b0,b1,a0,a1,active,switches,launchChange,review,
+      bh:24*n-(b0<=spring&&spring<=b1?1:0),ah:24*n-(a0<=spring&&spring<=a1?1:0)};
+  });
+  const mixed=[...used].filter(([,v])=>v.length>1).sort((a,b)=>a[0]-b[0]);
+  for(const a of rows)for(const b of rows){
+    if(a.i>=b.i)continue;
+    const overlap=mixed.filter(([,v])=>v.some(z=>z.i===a.i)&&v.some(z=>z.i===b.i));
+    if(overlap.length)meetings.push({a:a.name,b:b.name,days:overlap.map(x=>x[0])});
+  }
+  const switches=rows.filter(r=>r.switches.length).length;
+  const continuing=rows.filter(r=>r.active&&!r.switches.length&&!r.launchChange);
+  return {n,index,delta,rows,used,mixed,meetings,switches,continuing,
+    entries:rows.length*2*n,distinct:used.size,shared:mixed.length,
+    repeated:[1,2,3,4].map(x=>[...used.values()].filter(v=>v.length===x).length)};
+}
+const ref = n=>calendar(n,1,0);
+const comparison = (a,b) => a===b?'Same as booked':plural(Math.abs(a-b),'date')+(a>b?' more':' fewer')+' than booked';
+function periods(dates) {
+  const spans=[];
+  for(const value of dates) {
+    const tail=spans.at(-1);
+    if(tail&&value===tail[1]+1)tail[1]=value;
+    else spans.push([value,value]);
+  }
+  return spans;
+}
+function timeline(c) {
+  const start=184, end=1062, width=(end-start)/(upper-lower+1);
+  const x=d=>start+(d-lower)*width;
+  let v='<title id="svgtitle">Four campaign windows over time</title>'+
+        '<desc id="svgdesc">'+(c.delta?'Hypothetical':'Booked')+' calendar with '+c.n+' dates on either side of each post. '+c.shared+' dates are shared. '+c.switches+' cases have feature changes. Exact dates follow in the reporting table.</desc>'+
+        '<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#e6b653"/><path d="M-1,1 L1,-1 M0,6 L6,0 M5,7 L7,5" stroke="#765519" stroke-width="1"/></pattern></defs>';
+  const rect=(a,b,y,h,fill)=>'<rect x="'+x(a)+'" y="'+y+'" width="'+((b-a+1)*width)+'" height="'+h+'" fill="'+fill+'"/>';
+  const text=(xx,yy,s,bold=false)=>'<text x="'+xx+'" y="'+yy+'" fill="#092d38" font-weight="'+(bold?700:460)+'">'+s+'</text>';
+  v+=text(6,24,'Pacific date',true);
+  for(const month of monthlist){
+    const a=Math.max(lower,day(month+'-01'));
+    v+='<path d="M'+x(a)+',35 V268" stroke="#c1cfcd" stroke-dasharray="4 3"/>';
+    v+=text(x(a)+1,24,mo.format(instant(a)).slice(0,3));
+  }
+  for(const [a,b] of periods(c.mixed.map(r=>r[0])))v+=rect(a,b,35,230,'#f9eccc');
+  for(const r of c.rows) {
+    const y=54+r.i*46;
+    v+=text(6,y+6,r.name,true)+rect(lower,upper,y-9,18,'#edf1ef')+rect(r.b0,r.b1,y-9,18,'#007d77')+rect(r.a0,r.a1,y-9,18,'#092d38');
+    const xx=x(r.anchor+.5);
+    v+='<path d="M'+xx+','+(y-6)+' l6,6 -6,6 -6,-6 Z" fill="white" stroke="#092d38" stroke-width="2"/>';
+    for(const e of r.switches){
+      const px=x(e.d+.5);
+      v+='<rect x="'+(px-3.2)+'" y="'+(y-16)+'" width="6.4" height="32" fill="#b34728" stroke="white" stroke-width="1.3"/>';
+    }
+  }
+  v+=text(6,250,'Shared dates',true)+rect(lower,upper,236,18,'#edf1ef');
+  for(const [a,b] of periods(c.mixed.map(r=>r[0])))v+=rect(a,b,236,18,'url(#hatch)');
+  return v+text(start,289,'26 Dec 2026')+text(end-94,289,'12 Jun 2027');
+}
+const el=id=>document.getElementById(id);
+const put=(id,t)=>{el(id).textContent=t;};
+const fill=(id,t)=>{el(id).innerHTML=t;};
+const state={n:14,index:1,delta:0,selected:day('2027-02-04')};
+let active;
+function render() {
+  const {n,index,delta}=state;
+  const c=calendar(n,index,delta),base=ref(n);
+  active=c;
+  const r=c.rows[index],[min,max]=limits(n,index);
+  const mode=delta?'Hypothetical calendar':'Booked calendar';
+  el('app').classList.toggle('simulated',delta!==0);
+  el('case').value=String(index);
+  for(const field of document.querySelectorAll('[name="horizon"]'))field.checked=Number(field.value)===n;
+  const slider=el('shift');
+  slider.min=min;slider.max=max;slider.value=delta;
+  slider.setAttribute('aria-valuetext',delta?shifted(delta):'Booked dates');
+  put('minimum',min?rel(min):'0');put('maximum',max?rel(max):'0');put('amount',shifted(delta));
+  put('mode',mode);
+  put('modeText',delta?r.name+' moves from '+shortDate(dateOf[index])+' to '+shortDate(r.anchor)+' Pacific. Both releases move together. Bookings and the feature schedule stay unchanged.':
+    'Try shifting a Short and its post together. Bookings never change. The calendar covers 26 December 2026 to 12 June 2027.');
+  put('entries',c.entries);put('distinct',c.distinct);put('shared',c.shared);put('flags',c.switches+' of 4');
+  put('sharecaption',delta?comparison(c.shared,base.shared):'Each shared date counted once');
+  put('announce',mode+'. '+(delta?r.name+' '+shifted(delta)+'. ':'')+n+' days on each side. '+c.shared+' shared dates. '+c.switches+' cases involve a feature change.');
+  fill('timeline',timeline(c));
+  const counts=c.repeated.map((k,i)=>k?plural(k,'date')+' in '+plural(i+1,'case'):'').filter(Boolean);
+  put('breakdown',mode+' · '+n+' dates on each side. Across '+c.distinct+' distinct dates, the count is '+labelList(counts)+'. '+(c.repeated[2]||c.repeated[3]?'A date shared by three cases appears in three pairwise overlaps. Sum unique dates only.':'A shared date counts once in the calendar and once in each affected case.'));
+  put('pairs',c.meetings.map(m=>{
+    const blocks=periods(m.days);
+    return m.a+' and '+m.b+' share '+plural(m.days.length,'date')+(blocks.length===1&&blocks[0][0]!==blocks[0][1]?' ('+rangeText(...blocks[0])+')':blocks.length===1?' ('+shortDate(blocks[0][0])+')':'')+'.';
+  }).join(' ')||'No reporting date is shared by two campaigns at this horizon.');
+  let note=plural(c.switches,'case')+(c.switches===1?' has':' have')+' a change in the opening song featured to returning subscribers. ';
+  if(c.continuing.length) note+=labelList(c.continuing.map(x=>x.name))+(c.continuing.length===1?' has':' have')+' continuous opener placement throughout both periods if the schedule holds.';
+  else if(c.switches===4)note+='Excluding every affected case would leave no comparison if the schedule holds.';
+  else note+='A period with no change may still include an existing feature.';
+  if(c.rows.some(x=>x.launchChange))note+=' A change on the excluded release day is marked in the table only.';
+  put('ongoing',note);
+  put('caption',mode+' · '+(n===14?'Primary':n===7?'Early':'Extended')+' comparison. Dates are Pacific except the review column, which shows Fridays at 09:30 Singapore time. All dates are in 2027 unless marked.');
+  fill('windows',c.rows.map(k=>{
+    const changed=k.i===index&&delta!==0;
+    const status=k.switches.map(e=>(e.enter===k.name?'In ':'Out ')+shortDate(e.d)+' ('+rel(e.d-k.anchor)+')');
+    if(k.launchChange)status.push('Release-day change excluded');
+    if(k.active)status.push(k.switches.length||k.launchChange?'Active at start':'Active throughout');
+    if(!status.length)status.push('No change inside either period');
+    return '<tr'+(changed?' class="scenario"':'')+'><th scope="row">'+k.name+(changed?'<small>Hypothetical</small>':'')+'</th><td>'+shortDate(k.anchor)+(changed?'<small>Booked '+shortDate(dateOf[k.i])+'</small>':'')+'</td><td>'+rangeText(k.b0,k.b1)+'<small>'+k.bh+' hours</small></td><td>'+rangeText(k.a0,k.a1)+'<small>'+k.ah+' hours</small></td><td>'+status.join('<br>')+'</td><td>'+shortDate(k.review)+'</td></tr>';
+  }).join(''));
+  selectDay(state.selected,false);
+}
+function selectDay(d,focus) {
+  const t=Math.min(upper,Math.max(lower,d));
+  state.selected=t;
+  const mon=monthID(t),first=day(mon+'-01');
+  el('month').value=mon;
+  el('prev').disabled=mon===monthlist[0];
+  el('next').disabled=mon===monthlist.at(-1);
+  const grid=el('grid');
+  const leading=(weekday(first)+6)%7;
+  let content='<span aria-hidden="true"></span>'.repeat(leading);
+  for(let j=first;monthID(j)===mon;j++) {
+    const within=j>=lower&&j<=upper;
+    const k=active.used.get(j)?.length||0;
+    const post=active.rows.some(r=>r.anchor===j);
+    const event=changeLog.some(e=>e.d===j);
+    const label=full.format(instant(j))+(within?', '+plural(k,'case')+(post?', post date':'')+(event?', feature event':''):', outside the calendar');
+    content+='<button type="button" tabindex="'+(j===t?'0':'-1')+'" aria-pressed="'+(j===t)+'" data-index="'+j+'" aria-label="'+label+'" class="'+(k>1?'many':k===1?'one':'')+'"'+(within?'':' disabled')+'>'+instant(j).getUTCDate()+(k?'<span class="number">'+k+'</span>':'')+'<span class="event">'+(post?'P':'')+(event?'<span class="feature">F</span>':'')+'</span></button>';
+  }
+  grid.innerHTML=content;
+  if(focus)grid.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  const entries=active.used.get(t)||[],releases=active.rows.filter(r=>r.anchor===t);
+  const event=changeLog.find(e=>e.d===t);
+  put('daymode',(active.delta?'Hypothetical':'Booked')+' · '+active.n+' dates on each side');
+  put('whichday',full.format(instant(t)));
+  put('why',entries.length===0?'Outside all included reporting windows.':entries.length===1?'One campaign includes this date.':plural(entries.length,'campaign')+' share this reporting date.');
+  const items=[...entries.map(v=>'<strong>'+v.name+'</strong> · '+(v.offset<0?'baseline':'follow-up')+' ('+rel(v.offset)+')'),...releases.map(v=>'<strong>'+v.name+'</strong> · post day, excluded for this case')];
+  fill('wholist',items.map(s=>'<li>'+s+'</li>').join(''));
+  const lines=[];
+  if(event){
+    lines.push((event.evidence==='planned'?'Planned feature change. ':'Observed initial placement. ')+
+      (event.out?'The '+event.out+' opener leaves the feature. ':'')+
+      (event.enter?'The '+event.enter+' opener enters the feature.':''));
+  }
+  if(t===spring)lines.push('The Pacific clock moves forward. This reporting date has 23 hours. Equal date counts can cover unequal elapsed hours.');
+  if(!lines.length)lines.push('No change to the four opening songs is recorded for this date in the feature calendar. Other publicity may still occur.');
+  put('eventnote',lines.join(' '));
+}
+function moveMonth(index) {
+  const first=day(monthlist[index]+'-01');
+  const end=index<monthlist.length-1?day(monthlist[index+1]+'-01')-1:upper;
+  selectDay(Math.min(first+instant(state.selected).getUTCDate()-1,end),false);
+}
+function start(){
+  fill('case',bookings.map((c,i)=>'<option value="'+i+'">'+c.name+'</option>').join(''));
+  fill('month',monthlist.map(m=>'<option value="'+m+'">'+mo.format(instant(day(m+'-01')))+'</option>').join(''));
+  fill('booked',bookings.map((b,i)=>'<tr><th scope="row">'+b.name+'</th><td>'+sing(b.short)+'</td><td>'+sing(b.post)+'</td><td>'+shortDate(dateOf[i])+'</td><td>'+b.tracks+'</td></tr>').join(''));
+  for(const field of document.querySelectorAll('[name="horizon"]'))field.addEventListener('change',()=>{
+    state.n=Number(field.value);state.delta=0;render();
+  });
+  el('case').addEventListener('change',e=>{state.index=Number(e.target.value);state.delta=0;state.selected=dateOf[state.index];render();});
+  el('shift').addEventListener('input',e=>{state.delta=Number(e.target.value);state.selected=dateOf[state.index]+state.delta;render();});
+  el('reset').addEventListener('click',()=>{state.delta=0;state.selected=day('2027-02-04');render();});
+  el('example').addEventListener('click',()=>{
+    Object.assign(state,{n:14,index:1,delta:7,selected:day('2027-02-21')});render();
+    el('shift').focus();
+  });
+  el('month').addEventListener('change',e=>moveMonth(monthlist.indexOf(e.target.value)));
+  for(const [id,step] of [['prev',-1],['next',1]])el(id).addEventListener('click',()=>moveMonth(monthlist.indexOf(el('month').value)+step));
+  el('grid').addEventListener('click',event=>{
+    const b=event.target.closest('button');
+    if(b&&!b.disabled)selectDay(Number(b.dataset.index),true);
+  });
+  el('grid').addEventListener('keydown',event=>{
+    const b=event.target.closest('button');
+    if(!b)return;
+    const steps={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7};
+    if(!Object.hasOwn(steps,event.key))return;
+    event.preventDefault();
+    selectDay(Number(b.dataset.index)+steps[event.key],true);
+  });
+  el('feb').addEventListener('click',()=>selectDay(day('2027-02-04'),false));
+  el('dst').addEventListener('click',()=>selectDay(spring,false));
+  el('busy').addEventListener('click',()=>{
+    const ordered=[...active.used.entries()].sort((a,b)=>b[1].length-a[1].length||a[0]-b[0]);
+    selectDay(ordered[0][0],false);
+  });
+  render();
+  el('app').hidden=false;
+}
+start();
+</script>
+</body>
+</html>

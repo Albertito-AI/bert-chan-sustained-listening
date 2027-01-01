@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+reproduced/
+snapshot*.csv
+snapshot_results*/
+private/
+.env

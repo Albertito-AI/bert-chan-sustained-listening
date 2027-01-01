@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the versioned working paper and its accompanying design materials."
+title: "From Discovery to Sustained Listening: A Longitudinal Study of Zero-Budget, AI-Assisted International Music Promotion"
+authors:
+  - family-names: "Tan"
+    given-names: "Albert Sin Hon"
+    orcid: "https://orcid.org/0009-0001-8996-7933"
+version: "1.0.0"
+date-released: "2027-01-01"
+doi: "10.5281/zenodo.25858914"
+repository-code: "https://github.com/Albertito-AI/bert-chan-sustained-listening"
+preferred-citation:
+  type: report
+  title: "From Discovery to Sustained Listening: A Longitudinal Study of Zero-Budget, AI-Assisted International Music Promotion"
+  authors:
+    - family-names: "Tan"
+      given-names: "Albert Sin Hon"
+      orcid: "https://orcid.org/0009-0001-8996-7933"
+  institution:
+    name: "Zenodo"
+  year: 2027
+  version: "1.0.0"
+  doi: "10.5281/zenodo.25858914"
+  url: "https://doi.org/10.5281/zenodo.25858914"

@@ -1,0 +1,70 @@
+days,date_pt,cases_on_date,case_and_relative_day
+7,2027-01-30,2,After Midnight +7 | Hong Kong -7
+14,2027-01-24,2,After Midnight +1 | Hong Kong -13
+14,2027-01-25,2,After Midnight +2 | Hong Kong -12
+14,2027-01-26,2,After Midnight +3 | Hong Kong -11
+14,2027-01-27,2,After Midnight +4 | Hong Kong -10
+14,2027-01-28,2,After Midnight +5 | Hong Kong -9
+14,2027-01-29,2,After Midnight +6 | Hong Kong -8
+14,2027-01-30,2,After Midnight +7 | Hong Kong -7
+14,2027-01-31,2,After Midnight +8 | Hong Kong -6
+14,2027-02-01,2,After Midnight +9 | Hong Kong -5
+14,2027-02-02,2,After Midnight +10 | Hong Kong -4
+14,2027-02-03,2,After Midnight +11 | Hong Kong -3
+14,2027-02-04,2,After Midnight +12 | Hong Kong -2
+14,2027-02-05,2,After Midnight +13 | Hong Kong -1
+28,2027-01-09,2,After Midnight -14 | Hong Kong -28
+28,2027-01-10,2,After Midnight -13 | Hong Kong -27
+28,2027-01-11,2,After Midnight -12 | Hong Kong -26
+28,2027-01-12,2,After Midnight -11 | Hong Kong -25
+28,2027-01-13,2,After Midnight -10 | Hong Kong -24
+28,2027-01-14,2,After Midnight -9 | Hong Kong -23
+28,2027-01-15,2,After Midnight -8 | Hong Kong -22
+28,2027-01-16,2,After Midnight -7 | Hong Kong -21
+28,2027-01-17,2,After Midnight -6 | Hong Kong -20
+28,2027-01-18,2,After Midnight -5 | Hong Kong -19
+28,2027-01-19,2,After Midnight -4 | Hong Kong -18
+28,2027-01-20,2,After Midnight -3 | Hong Kong -17
+28,2027-01-21,2,After Midnight -2 | Hong Kong -16
+28,2027-01-22,2,After Midnight -1 | Hong Kong -15
+28,2027-01-24,2,After Midnight +1 | Hong Kong -13
+28,2027-01-25,2,After Midnight +2 | Hong Kong -12
+28,2027-01-26,2,After Midnight +3 | Hong Kong -11
+28,2027-01-27,2,After Midnight +4 | Hong Kong -10
+28,2027-01-28,2,After Midnight +5 | Hong Kong -9
+28,2027-01-29,2,After Midnight +6 | Hong Kong -8
+28,2027-01-30,2,After Midnight +7 | Hong Kong -7
+28,2027-01-31,2,After Midnight +8 | Hong Kong -6
+28,2027-02-01,2,After Midnight +9 | Hong Kong -5
+28,2027-02-02,2,After Midnight +10 | Hong Kong -4
+28,2027-02-03,2,After Midnight +11 | Hong Kong -3
+28,2027-02-04,2,After Midnight +12 | Hong Kong -2
+28,2027-02-05,2,After Midnight +13 | Hong Kong -1
+28,2027-02-07,3,After Midnight +15 | Hong Kong +1 | Malaysia -28
+28,2027-02-08,3,After Midnight +16 | Hong Kong +2 | Malaysia -27
+28,2027-02-09,3,After Midnight +17 | Hong Kong +3 | Malaysia -26
+28,2027-02-10,3,After Midnight +18 | Hong Kong +4 | Malaysia -25
+28,2027-02-11,3,After Midnight +19 | Hong Kong +5 | Malaysia -24
+28,2027-02-12,3,After Midnight +20 | Hong Kong +6 | Malaysia -23
+28,2027-02-13,3,After Midnight +21 | Hong Kong +7 | Malaysia -22
+28,2027-02-14,3,After Midnight +22 | Hong Kong +8 | Malaysia -21
+28,2027-02-15,3,After Midnight +23 | Hong Kong +9 | Malaysia -20
+28,2027-02-16,3,After Midnight +24 | Hong Kong +10 | Malaysia -19
+28,2027-02-17,3,After Midnight +25 | Hong Kong +11 | Malaysia -18
+28,2027-02-18,3,After Midnight +26 | Hong Kong +12 | Malaysia -17
+28,2027-02-19,3,After Midnight +27 | Hong Kong +13 | Malaysia -16
+28,2027-02-20,3,After Midnight +28 | Hong Kong +14 | Malaysia -15
+28,2027-02-21,2,Hong Kong +15 | Malaysia -14
+28,2027-02-22,2,Hong Kong +16 | Malaysia -13
+28,2027-02-23,2,Hong Kong +17 | Malaysia -12
+28,2027-02-24,2,Hong Kong +18 | Malaysia -11
+28,2027-02-25,2,Hong Kong +19 | Malaysia -10
+28,2027-02-26,2,Hong Kong +20 | Malaysia -9
+28,2027-02-27,2,Hong Kong +21 | Malaysia -8
+28,2027-02-28,2,Hong Kong +22 | Malaysia -7
+28,2027-03-01,2,Hong Kong +23 | Malaysia -6
+28,2027-03-02,2,Hong Kong +24 | Malaysia -5
+28,2027-03-03,2,Hong Kong +25 | Malaysia -4
+28,2027-03-04,2,Hong Kong +26 | Malaysia -3
+28,2027-03-05,2,Hong Kong +27 | Malaysia -2
+28,2027-03-06,2,Hong Kong +28 | Malaysia -1

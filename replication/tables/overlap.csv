@@ -1,0 +1,4 @@
+days,case_date_entries,distinct_dates_pt,dates_in_one_case,dates_in_two_cases,dates_in_three_cases,dates_in_four_cases,shared_dates,repeat_entries_after_first,cases_with_opener_switch,distinct_switch_dates
+7,56,55,54,1,0,0,1,1,2,2
+14,112,99,86,13,0,0,13,13,4,3
+28,224,155,100,41,14,0,55,69,4,6
